@@ -1,0 +1,18 @@
+# Public source allowlist. Run data and credentials stay local.
+/*
+!/.gitignore
+!/README.md
+!/decide.sh
+!/report.mjs
+!/write-result.sh
+!/smoke-test.sh
+!/skills/
+/skills/*
+!/skills/agent-team-patterns/
+/skills/agent-team-patterns/*
+!/skills/agent-team-patterns/SKILL.md
+!/skills/agent-team-patterns/references/
+/skills/agent-team-patterns/references/*
+!/skills/agent-team-patterns/references/manual-runs.md
+!/skills/agent-team-patterns/references/local-routing.md
+!/skills/agent-team-patterns/references/run-closeout.md

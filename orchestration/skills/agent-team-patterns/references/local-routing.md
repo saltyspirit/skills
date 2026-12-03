@@ -1,0 +1,7 @@
+# Worker routing rules
+
+JEV is TypeSafe’s structured decision model. The [OpenRouter model record](https://openrouter.ai/typesafe/jev-1.13) identifies the model; it does not authorize sharing client data. The user starts each run. Do not install a hook or run an end-of-task judge.
+
+Before any JEV call, check the message source locally. Worker messages and unconfirmed voice transcripts never trigger JEV. After an explicit voice execution signal, use the confirmed transcript as the source prompt. For routing, use only a permitted, sanitized task description and the short active-task summary needed to distinguish a status request, continuation, new task or change of plan. If permission to send that context is unclear, route locally. The verbatim worker handoff rule does not require sending JEV the original prompt.
+
+For a model council, choose only as many distinct models as needed from providers and models the operator has approved for this profile. Check account access and client-data restrictions for each route at run time. Use explicit model routes in separate sessions if delegation cannot select a model per worker. If a requested model is unavailable, report it rather than silently substituting another. Label a panel using one model as a single-model panel.
