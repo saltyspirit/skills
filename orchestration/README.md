@@ -2,6 +2,18 @@
 
 Use this skill when you want Hermes to decide whether a task needs more than one agent. You start the run yourself. JEV selects a pattern and recommends a model and reasoning effort for each new worker. The current agent stays in charge. The shell scripts request decisions and write reports; the Hermes agent dispatches workers and checks their results. There is no background hook or final judge.
 
+## Ask Hermes to install it
+
+Paste this prompt into the Hermes profile where you want to use the skill:
+
+```text
+Install agent-team-patterns from https://github.com/saltyspirit/orchestration for my current Hermes profile only. Follow the README. Keep the helper scripts in the checkout and install the full skill directory, including its references. If a checkout or skill already exists, compare it first. Ask before replacing local changes.
+
+Inspect the scripts, check the dependencies, and run the offline smoke test. Verify that this profile can find the skill. Tell me what passed and what I still need for live routing. Do not start a paid run or ask me to paste an API key into chat.
+
+Then show me one example request I can copy to start a run. Explain when I will see JEV’s pattern and worker assignments, how to ask for a change, and when to say “write the result” in the same chat. Give me the local path where my private report will be saved.
+```
+
 ## Install
 
 Use a Linux account with [Hermes Agent](https://hermes-agent.nousresearch.com/docs), Git, Bash, curl, jq, Node.js (tested with 22), and `flock` from util-linux. The scripts use Node’s standard library; there are no npm packages to install. Live routing needs an OpenRouter account with access to [JEV](https://openrouter.ai/typesafe/jev-1.13). Workers need their own authorized model routes. Use a configured Hermes Kanban board for work that must outlive the session.
