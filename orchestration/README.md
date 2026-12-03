@@ -30,7 +30,32 @@ Start a fresh Hermes chat in that profile. If the skill already exists, compare 
 
 The lead sends JEV a sanitized task summary. It tells you which pattern JEV chose and why the team uses it. Before each worker starts, you see its role, model, and reasoning effort. If the run uses Kanban, you also get the board name. A worker waiting for your answer still has an open assignment.
 
-The [pattern guide](skills/agent-team-patterns/SKILL.md) covers a single thread, builder and verifier, parallel lanes, best of N, a council of models, and specialist reviewers. When the work is ready, you can ask for a change or say **write the result**. That command closes the run and puts its report at the top of `runs.md`. The report shows the original prompt, decisions, outcome, worker time and usage. Missing measurements stay marked unavailable. Run reports, worker records, and local notes are excluded from Git. They may contain verbatim prompts; control access to the checkout itself.
+The [pattern guide](skills/agent-team-patterns/SKILL.md) covers a single thread, builder and verifier, parallel lanes, best of N, a council of models, and specialist reviewers.
+
+## Write the result
+
+When the workers have finished and the lead has checked their work, the lead tells you the result is ready. The run stays open. Ask for a correction to keep working on the same task, or send this message **in the chat where you started the run**:
+
+> write the result
+
+You do not need a run ID or a shell command. If a worker is still running or waiting for your answer, the lead tells you what remains. It does not cancel the worker or close the run. For example, answer a verifier’s open question first, wait for the lead’s update, then send `write the result` again.
+
+Once the work has stopped, the lead closes the run with one of three outcomes: **Complete** if the required checks passed, **Incomplete** if a check failed or evidence is missing, or **Cancelled** if you stopped the work. The lead uses the private record in `runs/<id>/run.json` to add the report to **`runs.md` in your orchestration checkout**. The first report creates the file. Each later report goes above the earlier ones. Repeating the command for the same run does not add a duplicate, call JEV, or start more work.
+
+### Read a run report
+
+Each report has two tables:
+
+| Table | What to look for |
+|---|---|
+| Run summary | The time work ended (Croatian date format, Zagreb time), your original prompt, JEV’s pattern and its description, extra prompts and decisions, final outcome, total run time, and total tokens. `none` means JEV chose a single thread; `unavailable` means it returned no usable choice. |
+| Worker details | Each worker’s role, the model and reasoning effort JEV assigned, the model and effort used, seconds, and tokens. The existing lead is listed separately because JEV did not select it. |
+
+Run time excludes the wait for you to request the report. Do not add worker times to calculate run time: workers can run at the same time. Extra prompt and decision counts exclude the original request and `write the result`. If a worker’s token count is missing, the report shows the measured subtotal instead of guessing the total. For example, `Unavailable (900 measured)` means at least 900 tokens were counted, not that the whole run used 900.
+
+**Keep reports private.** They include your original prompt verbatim. Git excludes `runs.md`, the `runs/` directory, and local notes; anyone with access to the checkout may still be able to read them.
+
+### Test without starting a run
 
 For an offline check, run `bash smoke-test.sh`. It uses sample data in a temporary directory, does not contact a provider, and does not change your reports. To test live routing with an approved example, run `bash decide.sh 'Compare two short public labels.'` with the key available. This makes one billable API call; it does not start a worker.
 
